@@ -76,8 +76,8 @@ function render(){
         <td>${element.salary}</td>
         <td>${element.job}</td>
         <td>
-        <button onClick='setedit(${element.id})'>${edit_index===element.id ? 'cancel' : 'edit'}</button> 
-        <button onClick='deleteemp(${element.id})'>delete</button> 
+        <button style="height:20px" onClick='setedit(${element.id})'>${edit_index===element.id ? 'cancel' : 'edit'}</button> 
+        <button style="height:20px" onClick='deleteemp(${element.id})'>delete</button> 
         </td>
         </tr>
         `
@@ -99,8 +99,14 @@ function search_emp(q){
 }
 
 function filteremp(q){
+    if(q==="All"){
+    filtered_list=employee
+    render()
+    }
+    else{
     filtered_list = employee.filter((x) => x.job == q)
     render()
+    }
 }
 
 const  deleteemp = (id) => {
